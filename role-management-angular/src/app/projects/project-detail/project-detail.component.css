@@ -1,0 +1,114 @@
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.detail-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #12111f;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  color: #6b7280;
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── Progress card ── */
+.progress-card {
+  margin-bottom: 28px;
+  border-radius: 16px !important;
+  border: 1px solid rgba(233, 30, 140, 0.1) !important;
+  box-shadow: 0 2px 12px rgba(18, 17, 31, 0.07) !important;
+  background: linear-gradient(135deg, #fffafe 0%, #fdf0f8 100%) !important;
+  overflow: hidden;
+}
+
+.progress-card::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #e91e8c, #9c27b0, #06b6d4);
+}
+
+.progress-stats {
+  display: flex;
+  gap: 40px;
+  padding: 8px 0 4px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.stat-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.spinner-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-label {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 700;
+  color: #12111f;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* ── Tasks section ── */
+.tasks-section h3 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #12111f;
+}
+
+.task-group {
+  margin-bottom: 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(233, 30, 140, 0.07);
+  overflow: hidden;
+}
+
+.empty-tasks { color: #9ca3af; font-style: italic; }
+
+/* Status chips */
+.chip-todo {
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe) !important;
+  color: #3730a3 !important;
+}
+.chip-in_progress {
+  background: linear-gradient(135deg, #fef3c7, #fde68a) !important;
+  color: #92400e !important;
+}
+.chip-done {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0) !important;
+  color: #065f46 !important;
+}
+
+.task-item {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.task-item:hover { background: #fdf4f8; }

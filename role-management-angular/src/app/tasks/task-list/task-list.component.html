@@ -1,0 +1,106 @@
+<div class="page-header">
+  <h2 class="section-title">Tasks</h2>
+  <div class="filters">
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Project</mat-label>
+      <mat-select [ngModel]="selectedProjectId()" (ngModelChange)="selectedProjectId.set($event)">
+        <mat-option [value]="null">All Projects</mat-option>
+        @for (p of projects(); track p.id) {
+          <mat-option [value]="p.id">{{ p.title }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-button-toggle-group [value]="selectedStatus()" (change)="selectedStatus.set($event.value)">
+      <mat-button-toggle value="ALL">All</mat-button-toggle>
+      <mat-button-toggle value="TODO">To Do</mat-button-toggle>
+      <mat-button-toggle value="IN_PROGRESS">In Progress</mat-button-toggle>
+      <mat-button-toggle value="DONE">Done</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+</div>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+} @else if (filteredTasks().length === 0) {
+  <div class="empty-state">
+    <mat-icon>assignment_turned_in</mat-icon>
+    <p>No tasks found.</p>
+    <button mat-raised-button color="primary" (click)="openCreate()">
+      <mat-icon>add</mat-icon> New Task
+    </button>
+  </div>
+} @else {
+  <table mat-table [dataSource]="filteredTasks()" class="task-table">
+
+    <ng-container matColumnDef="title">
+      <th mat-header-cell *matHeaderCellDef>Title</th>
+      <td mat-cell *matCellDef="let task">{{ task.title }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="project">
+      <th mat-header-cell *matHeaderCellDef>Project</th>
+      <td mat-cell *matCellDef="let task">
+        @if (task.project) {
+          <span class="project-chip">{{ task.project.title }}</span>
+        } @else {
+          <span class="no-value">—</span>
+        }
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let task">
+        <mat-chip [class]="'status-chip chip-' + task.status.toLowerCase()">
+          {{ statusLabel[task.status] }}
+        </mat-chip>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="assignees">
+      <th mat-header-cell *matHeaderCellDef>Assignees</th>
+      <td mat-cell *matCellDef="let task">
+        @if (task.assignedTo?.length) {
+          <mat-chip-set>
+            @for (u of task.assignedTo; track u.id) {
+              <mat-chip>{{ u.username }}</mat-chip>
+            }
+          </mat-chip-set>
+        } @else {
+          <span class="no-value">Unassigned</span>
+        }
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="comments">
+      <th mat-header-cell *matHeaderCellDef>Comments</th>
+      <td mat-cell *matCellDef="let task">
+        <span class="comment-count">
+          <mat-icon class="small-icon">comment</mat-icon>
+          {{ task.comments?.length ?? 0 }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let task">
+        <button mat-icon-button color="primary" matTooltip="Edit" (click)="openEdit(task, $event)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" matTooltip="Delete" (click)="delete(task, $event)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+        class="task-row" (click)="navigateTo(row.id)"></tr>
+  </table>
+
+  <button mat-fab color="primary" class="fab" matTooltip="New Task" (click)="openCreate()">
+    <mat-icon>add</mat-icon>
+  </button>
+}

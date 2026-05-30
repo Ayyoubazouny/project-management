@@ -1,0 +1,27 @@
+# Build output
+target/
+build/
+.gradle/
+
+# Maven wrapper cache
+.mvn/repository/
+
+# Logs
+logs/
+*.log
+
+# Environment / secrets
+.env
+.env.*
+secrets/
+src/main/resources/application-prod.properties
+src/main/resources/application-prod.yml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
