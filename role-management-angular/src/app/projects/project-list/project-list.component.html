@@ -1,0 +1,60 @@
+<div class="page-header">
+  <h2 class="section-title">Projects</h2>
+</div>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+} @else if (projects().length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon-wrap">
+      <mat-icon>folder_open</mat-icon>
+    </div>
+    <p class="empty-title">No projects yet</p>
+    <p class="empty-sub">Get started by creating your first project.</p>
+    @if (authService.canManageUsers()) {
+      <button mat-raised-button class="create-btn" (click)="openCreate()">
+        <mat-icon>add</mat-icon> New Project
+      </button>
+    }
+  </div>
+} @else {
+  <div class="grid">
+    @for (project of projects(); track project.id; let i = $index) {
+      <mat-card class="project-card" (click)="navigateTo(project.id!)">
+        <div class="card-accent" [class]="'accent-' + (i % 4)"></div>
+        <mat-card-header>
+          <mat-card-title class="card-title">{{ project.title }}</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p class="description">{{ project.description || 'No description.' }}</p>
+
+          @if (progress()[project.id!]; as prog) {
+            <div class="progress-row">
+              <div class="progress-meta">
+                <span class="progress-label">Progress</span>
+                <span class="progress-value">{{ prog.donePercentage }}%</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="prog.donePercentage" class="progress-bar"></mat-progress-bar>
+            </div>
+          }
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+          <button mat-icon-button class="action-btn" matTooltip="Edit" (click)="openEdit(project, $event)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button class="action-btn danger" matTooltip="Delete" (click)="delete(project, $event)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+
+  @if (authService.canManageUsers()) {
+    <button mat-fab class="fab" matTooltip="New Project" (click)="openCreate()">
+      <mat-icon>add</mat-icon>
+    </button>
+  }
+}

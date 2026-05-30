@@ -1,0 +1,75 @@
+.page-header { margin-bottom: 24px; }
+
+.users-table {
+  width: 100%;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(18, 17, 31, 0.07);
+  border: 1px solid rgba(233, 30, 140, 0.07);
+  background: #ffffff;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Avatar initials circle */
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e91e8c, #9c27b0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(233, 30, 140, 0.35);
+}
+
+.you-badge {
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  color: #c2185b;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Role chips */
+.role-chip { font-size: 12px; font-weight: 500; border-radius: 20px; }
+
+.role-admin {
+  background: linear-gradient(135deg, #fee2e2, #fecaca) !important;
+  color: #991b1b !important;
+}
+.role-project_manager {
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0) !important;
+  color: #880e4f !important;
+}
+.role-employee {
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd) !important;
+  color: #0c4a6e !important;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+  gap: 12px;
+}
+
+.empty-state mat-icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+  color: #f8bbd0;
+}
+
+.empty-state p { color: #9ca3af; margin: 0; }

@@ -1,0 +1,103 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header h2 { margin: 0; flex: 1; }
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-field { width: 200px; }
+
+/* ── Table ── */
+.task-table {
+  width: 100%;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(18, 17, 31, 0.07);
+  border: 1px solid rgba(233, 30, 140, 0.07);
+  background: #ffffff;
+}
+
+.task-row {
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.task-row:hover {
+  background: rgba(233, 30, 140, 0.04) !important;
+  transform: translateX(2px);
+}
+
+/* ── Chips ── */
+.status-chip { font-size: 12px; font-weight: 600; border-radius: 20px; }
+
+.chip-todo {
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe) !important;
+  color: #3730a3 !important;
+}
+.chip-in_progress {
+  background: linear-gradient(135deg, #fef3c7, #fde68a) !important;
+  color: #92400e !important;
+}
+.chip-done {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0) !important;
+  color: #065f46 !important;
+}
+
+.project-chip {
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  color: #c2185b;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.no-value { color: #d1d5db; font-style: italic; font-size: 13px; }
+
+.comment-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.small-icon { font-size: 15px; width: 15px; height: 15px; }
+
+/* ── Empty state ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 80px 0;
+}
+
+.empty-state mat-icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+  color: #f8bbd0;
+}
+
+.empty-state p { font-size: 16px; color: #9ca3af; margin: 0; }
+
+/* ── FAB ── */
+.fab {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: linear-gradient(135deg, #e91e8c, #c2185b) !important;
+  box-shadow: 0 6px 24px rgba(233, 30, 140, 0.45) !important;
+}

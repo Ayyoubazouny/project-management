@@ -1,0 +1,9 @@
+.full-width {
+  width: 100%;
+  display: block;
+}
+
+mat-dialog-content {
+  min-width: 380px;
+  padding-top: 8px !important;
+}

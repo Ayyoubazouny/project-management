@@ -1,0 +1,142 @@
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+} @else if (task(); as t) {
+  <div class="detail-header">
+    <button mat-icon-button (click)="goBack()" matTooltip="Back to tasks">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h2>{{ t.title }}</h2>
+    <button mat-icon-button color="primary" (click)="openEdit()" matTooltip="Edit task">
+      <mat-icon>edit</mat-icon>
+    </button>
+  </div>
+
+  @if (t.description) {
+    <p class="description">{{ t.description }}</p>
+  }
+
+  <!-- Status toggle -->
+  <mat-card class="info-card">
+    <mat-card-content>
+      <div class="info-row">
+        <span class="info-label">Status</span>
+        <mat-button-toggle-group [value]="t.status" (change)="onStatusChange($event.value)">
+          <mat-button-toggle value="TODO">To Do</mat-button-toggle>
+          <mat-button-toggle value="IN_PROGRESS">In Progress</mat-button-toggle>
+          <mat-button-toggle value="DONE">Done</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+
+      @if (t.project) {
+        <div class="info-row">
+          <span class="info-label">Project</span>
+          <a [routerLink]="['/projects', t.project.id]" class="project-link">
+            <mat-icon class="inline-icon">folder</mat-icon>
+            {{ t.project.title }}
+          </a>
+        </div>
+      }
+
+      <div class="info-row">
+        <span class="info-label">Assignees</span>
+        <div class="assignees">
+          @if (t.assignedTo?.length) {
+            <mat-chip-set>
+              @for (u of t.assignedTo; track u.id) {
+                <mat-chip>
+                  <mat-icon matChipAvatar>person</mat-icon>
+                  {{ u.username }}
+                </mat-chip>
+              }
+            </mat-chip-set>
+          } @else {
+            <span class="no-value">No one assigned</span>
+          }
+        </div>
+      </div>
+
+      @if (authService.canManageUsers() && allUsers().length) {
+        <div class="info-row assign-row">
+          <span class="info-label">Assign user</span>
+          <div class="assign-controls">
+            <mat-form-field appearance="outline" class="assign-select">
+              <mat-label>Select user</mat-label>
+              <mat-select [ngModel]="selectedUserId()" (ngModelChange)="selectedUserId.set($event)">
+                @for (u of allUsers(); track u.id) {
+                  <mat-option [value]="u.id">{{ u.username }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <button mat-raised-button color="primary" [disabled]="!selectedUserId()" (click)="assignUser()">
+              Assign
+            </button>
+          </div>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Comments -->
+  <mat-card class="comments-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="section-icon">comment</mat-icon>
+        Comments ({{ t.comments?.length ?? 0 }})
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (!t.comments?.length) {
+        <p class="no-comments">No comments yet. Be the first to comment!</p>
+      } @else {
+        <div class="comment-list">
+          @for (comment of t.comments; track comment.id) {
+            <div class="comment-item">
+              <div class="comment-header">
+                <mat-icon class="avatar-icon">account_circle</mat-icon>
+                <span class="author">{{ comment.author?.username ?? 'Unknown' }}</span>
+                <span class="timestamp">{{ comment.createdAt | date:'MMM d, y HH:mm' }}</span>
+                @if (isOwnComment(comment)) {
+                  <button mat-icon-button class="comment-action" matTooltip="Edit"
+                    (click)="startEditComment(comment)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn" class="comment-action" matTooltip="Delete"
+                    (click)="deleteComment(comment.id!)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                }
+              </div>
+
+              @if (editingCommentId() === comment.id) {
+                <form [formGroup]="editCommentForm" (ngSubmit)="saveEditComment(comment)" class="edit-form">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <textarea matInput formControlName="content" rows="2"></textarea>
+                  </mat-form-field>
+                  <div class="edit-actions">
+                    <button mat-button type="button" (click)="cancelEditComment()">Cancel</button>
+                    <button mat-raised-button color="primary" type="submit" [disabled]="editCommentForm.invalid">Save</button>
+                  </div>
+                </form>
+              } @else {
+                <p class="comment-content">{{ comment.content }}</p>
+              }
+
+              <mat-divider></mat-divider>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Add comment -->
+      <form [formGroup]="commentForm" (ngSubmit)="submitComment()" class="add-comment-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Add a comment</mat-label>
+          <textarea matInput formControlName="content" rows="3" placeholder="Write your comment..."></textarea>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit" [disabled]="commentForm.invalid">
+          <mat-icon>send</mat-icon> Post Comment
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+}

@@ -1,0 +1,32 @@
+<h2 mat-dialog-title>Edit User — {{ data.username }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" id="user-form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" />
+      @if (form.get('email')?.hasError('required') && form.get('email')?.touched) {
+        <mat-error>Email is required</mat-error>
+      }
+      @if (form.get('email')?.hasError('email') && form.get('email')?.touched) {
+        <mat-error>Enter a valid email</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Role</mat-label>
+      <mat-select formControlName="role" multiple>
+        <mat-option value="ROLE_EMPLOYEE">Employee</mat-option>
+        <mat-option value="ROLE_PROJECT_MANAGER">Project Manager</mat-option>
+        <mat-option value="ROLE_ADMIN">Admin</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" form="user-form" type="submit" [disabled]="form.invalid">
+    Save Changes
+  </button>
+</mat-dialog-actions>

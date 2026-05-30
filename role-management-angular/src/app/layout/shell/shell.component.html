@@ -1,0 +1,52 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <!-- Brand logo -->
+    <div class="sidenav-header">
+      <div class="brand-logo-mini">
+        <mat-icon>manage_accounts</mat-icon>
+      </div>
+    </div>
+
+    <!-- Icon-only navigation -->
+    <nav class="side-nav">
+      <a routerLink="/projects" routerLinkActive="active-link"
+         matTooltip="Projects" matTooltipPosition="right" class="nav-item">
+        <mat-icon>folder</mat-icon>
+      </a>
+      <a routerLink="/tasks" routerLinkActive="active-link"
+         matTooltip="Tasks" matTooltipPosition="right" class="nav-item">
+        <mat-icon>assignment</mat-icon>
+      </a>
+      @if (authService.canManageUsers()) {
+        <a routerLink="/users" routerLinkActive="active-link"
+           matTooltip="Users" matTooltipPosition="right" class="nav-item">
+          <mat-icon>people</mat-icon>
+        </a>
+      }
+    </nav>
+
+    <!-- Footer: logout + user avatar -->
+    <div class="sidenav-footer">
+      <a class="nav-item nav-logout" matTooltip="Logout" matTooltipPosition="right"
+         (click)="authService.logout()">
+        <mat-icon>logout</mat-icon>
+      </a>
+      <div class="user-avatar-mini">{{ authService.currentUser()?.username?.[0]?.toUpperCase() }}</div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="top-toolbar">
+      <span class="toolbar-title">Role Management</span>
+      <span class="spacer"></span>
+      <span class="username">{{ authService.currentUser()?.username }}</span>
+      <button mat-icon-button (click)="authService.logout()" matTooltip="Logout">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet />
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
